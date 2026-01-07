@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HLS Sniffer</title>
+    <style>
+      body {
+        width: 350px;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial,
+          sans-serif;
+        padding: 10px;
+        margin: 0;
+        background-color: #f9f9f9;
+      }
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid #ddd;
+        padding-bottom: 5px;
+        margin-bottom: 10px;
+      }
+      h3 {
+        margin: 0;
+        color: #333;
+      }
+      #clear-btn {
+        cursor: pointer;
+        padding: 4px 8px;
+        border: 1px solid #d9534f;
+        background: #fff;
+        color: #d9534f;
+        border-radius: 3px;
+        font-size: 11px;
+        transition: all 0.2s;
+      }
+      #clear-btn:hover {
+        background: #d9534f;
+        color: #fff;
+      }
+      #stream-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+      .stream-item {
+        background: #fff;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        padding: 10px;
+        margin-bottom: 8px;
+        word-break: break-all;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+      }
+      .stream-url {
+        font-size: 12px;
+        color: #555;
+        margin-bottom: 8px;
+        display: block;
+        max-height: 40px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .btn-group {
+        display: flex;
+        gap: 5px;
+      }
+      button {
+        cursor: pointer;
+        padding: 4px 8px;
+        border: 1px solid #ccc;
+        background: #f0f0f0;
+        border-radius: 3px;
+        font-size: 11px;
+        transition: background 0.2s;
+      }
+      button:hover {
+        background: #e0e0e0;
+      }
+      .btn-copy {
+        color: #000;
+      }
+      .btn-download {
+        background-color: #007bff;
+        color: white;
+        border-color: #0056b3;
+      }
+      .btn-download:hover {
+        background-color: #0069d9;
+      }
+      #status {
+        text-align: center;
+        color: #666;
+        font-size: 13px;
+        margin-top: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h3>Detected HLS Streams</h3>
+    </header>
+    <div style="margin-bottom: 10px">
+      <input
+        type="text"
+        id="filename-input"
+        placeholder="Enter filename (e.g. video1)"
+        style="
+          width: 100%;
+          padding: 5px;
+          box-sizing: border-box;
+          border: 1px solid #ddd;
+          border-radius: 3px;
+        "
+      />
+    </div>
+    <ul id="stream-list"></ul>
+    <div id="status">Scanning for .m3u8 requests...</div>
+    <script src="popup.js"></script>
+  </body>
+</html>
